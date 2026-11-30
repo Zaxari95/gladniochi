@@ -2087,3 +2087,86 @@ select:focus {
   font-weight: 900;
   color: rgba(255,255,255,.95);
 }
+
+/* ==================================
+   GLADNI O'CHI – ABOUT PREMIUM DESIGN
+================================== */
+
+#about {
+  background: linear-gradient(145deg, #1c1c20, #101013);
+  border: 1px solid rgba(212,175,55,.25);
+  border-radius: 22px;
+  padding: 26px 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.35);
+}
+
+#about h2 {
+  font-size: 30px;
+  color: #e5c779;
+  margin-bottom: 22px;
+}
+
+#about p {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 16px;
+  padding: 17px;
+  margin: 12px 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255,255,255,.88);
+}
+
+#about p b {
+  color: #f0d58c;
+}
+
+#about p b:first-child {
+  font-size: 17px;
+}
+
+#about p:first-of-type {
+  background: linear-gradient(
+    135deg,
+    rgba(212,175,55,.16),
+    rgba(255,255,255,.035)
+  );
+  border-color: rgba(212,175,55,.25);
+  font-size: 17px;
+}
+
+#about hr {
+  border: 0;
+  border-top: 1px solid rgba(212,175,55,.3);
+  margin: 24px 0;
+}
+
+#about h3 {
+  color: #e5c779;
+  font-size: 21px;
+}
+
+#about a {
+  color: #f0d58c;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+#about a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  #about {
+    padding: 20px 14px;
+  }
+
+  #about h2 {
+    font-size: 25px;
+  }
+
+  #about p {
+    padding: 14px;
+    font-size: 15px;
+  }
+}
