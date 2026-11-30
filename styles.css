@@ -2367,3 +2367,71 @@ select:focus {
     height: 36px;
   }
 }
+
+
+.about-story {
+  display: grid;
+  gap: 16px;
+  padding: 22px 0 8px;
+}
+
+.about-story-card {
+  position: relative;
+  padding: 22px;
+  border: 1px solid rgba(201, 164, 83, .20);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #201e24, #151419);
+  transition: border-color .25s ease, transform .25s ease;
+}
+
+.about-story-card:hover {
+  border-color: rgba(201, 164, 83, .55);
+  transform: translateY(-2px);
+}
+
+.about-story-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(201, 164, 83, .3);
+  border-radius: 14px;
+  background: rgba(201, 164, 83, .08);
+  font-size: 23px;
+}
+
+.about-story-card h3 {
+  margin: 0 0 12px;
+  color: #d7b76b;
+  font-family: Georgia, serif;
+  font-size: 21px;
+}
+
+.about-story-card p {
+  margin: 0;
+  color: #dedce2;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .about-story {
+    gap: 12px;
+  }
+
+  .about-story-card {
+    padding: 19px;
+    border-radius: 17px;
+  }
+
+  .about-story-card h3 {
+    font-size: 19px;
+  }
+
+  .about-story-card p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+}
