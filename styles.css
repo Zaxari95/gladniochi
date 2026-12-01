@@ -619,3 +619,60 @@ body.lightbox-open{overflow:hidden}
   .dish-price{grid-column:2;justify-self:start;margin-top:-3px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* =========================
+   FINAL BRAND ICON POLISH
+   Native-looking Viber mark + consistent handset glyphs
+========================= */
+/* The Viber mark is a filled brand glyph, not a generic outlined chat bubble. */
+.viber-brand-mark,
+.viber-brand-mark path {
+  fill: currentColor !important;
+  stroke: none !important;
+  stroke-width: 0 !important;
+}
+.social-viber {
+  background: #7360f2;
+  border-color: #7360f2;
+  color: #fff;
+}
+.social-viber .viber-brand-mark {
+  width: 23px;
+  height: 23px;
+}
+.social-viber:hover {
+  filter: none;
+  background: #7360f2;
+  border-color: #7360f2;
+}
+.social-pill-viber .viber-brand-mark {
+  width: 20px;
+  height: 20px;
+  color: #7360f2;
+}
+.mobile-viber .viber-brand-mark,
+.button-viber .viber-brand-mark {
+  width: 20px;
+  height: 20px;
+  color: #fff;
+}
+/* Solid handset glyphs inherit the declared green brand tone instead of default SVG black. */
+.topbar-phone-icon,
+.nav-call-icon {
+  fill: currentColor;
+  stroke: none;
+}
+.topbar-phone-icon { color: #48c77b; }
+.nav-call-icon { color: #3ed079; }
+/* Keep Viber controls visually crisp on touch screens and avoid changing the brand mark. */
+.mobile-viber,
+.button-viber {
+  background: #7360f2;
+  border-color: #7360f2;
+}
+.mobile-viber:hover,
+.button-viber:hover {
+  background: #6652e8;
+  border-color: #6652e8;
+}
