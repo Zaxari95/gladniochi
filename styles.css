@@ -1330,7 +1330,7 @@ select:focus {
 
 /* Два бутона подредени и да не излизат извън картата */
 .order-actions{
-  displaydisplay: grid;
+  display: grid;
   gap: 12px;
   margin-top: 14px;
 }
@@ -3287,4 +3287,212 @@ select:focus,
 #events,
 #contacts {
   scroll-margin-top: 155px;
+}
+
+/* =====================================================
+   GLADNI O'CHI – COMPACT PAGE / MAIN ACCORDIONS
+   Added without removing the existing component styles.
+===================================================== */
+
+.site-accordion-shell {
+  display: block;
+  width: calc(100% - 32px);
+  max-width: 1100px;
+  margin: 24px auto;
+  overflow: hidden;
+  border: 1px solid rgba(215,183,107,.28);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(215,183,107,.11), transparent 45%),
+    linear-gradient(145deg, #19181d, #101014);
+  box-shadow: 0 14px 34px rgba(0,0,0,.24);
+  scroll-margin-top: 170px;
+}
+
+.site-accordion-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 92px;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+  color: #fff;
+  background: linear-gradient(100deg, rgba(215,183,107,.10), rgba(255,255,255,.015));
+  transition: background .2s ease;
+}
+
+.site-accordion-summary::-webkit-details-marker { display: none; }
+.site-accordion-summary::marker { content: ""; }
+.site-accordion-summary:hover {
+  background: linear-gradient(100deg, rgba(215,183,107,.16), rgba(255,255,255,.025));
+}
+
+.site-accordion-summary-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.site-accordion-eyebrow {
+  color: #d7b76b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  line-height: 1.3;
+}
+
+.site-accordion-summary strong {
+  display: block;
+  color: #f3e4c1;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(19px, 2.4vw, 25px);
+  font-weight: 600;
+  letter-spacing: .15px;
+  line-height: 1.2;
+}
+
+.site-accordion-summary small {
+  display: block;
+  color: rgba(255,255,255,.65);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.site-accordion-indicator {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(215,183,107,.42);
+  border-radius: 50%;
+  background: rgba(215,183,107,.08);
+  color: #e4c783;
+  font-size: 26px;
+  line-height: 1;
+  transition: transform .25s ease, background .25s ease;
+}
+
+.site-accordion[open] > .site-accordion-summary .site-accordion-indicator {
+  transform: rotate(180deg);
+  background: rgba(215,183,107,.16);
+}
+
+.site-accordion-panel {
+  padding: 0 22px 22px;
+  border-top: 1px solid rgba(215,183,107,.16);
+  animation: siteAccordionReveal .24s ease;
+}
+
+.site-accordion-panel > .section.card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 22px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-accordion-panel > .section.card + .section.card {
+  border-top: 1px solid rgba(215,183,107,.16);
+}
+
+.site-accordion-panel > .section.card:last-child { padding-bottom: 4px; }
+.site-accordion-panel .about-story {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 20px 0 0;
+}
+
+.site-accordion-panel .about-story-card { box-shadow: none; }
+.site-accordion-panel .events-section { overflow: visible; }
+
+@keyframes siteAccordionReveal {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* The section anchors now point to their accordion shells. Keep them clear of the sticky header. */
+#about,
+#orders,
+#gallery,
+#events,
+#testimonials,
+#menu,
+#reservations,
+#contacts,
+#drive {
+  scroll-margin-top: 170px;
+}
+
+/* Back-to-top button */
+.back-to-top {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(215,183,107,.52);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d7b76b, #9d7b3d);
+  color: #17130b;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 10px 28px rgba(0,0,0,.38);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .2s ease, visibility .2s ease, transform .2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover { filter: brightness(1.08); }
+.back-to-top:focus-visible,
+.site-accordion-summary:focus-visible {
+  outline: 2px solid #f1d89b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .site-accordion-shell {
+    width: calc(100% - 20px);
+    margin: 18px auto;
+    border-radius: 18px;
+  }
+
+  .site-accordion-summary {
+    min-height: 78px;
+    padding: 16px 15px;
+    gap: 12px;
+  }
+
+  .site-accordion-summary strong { font-size: 20px; }
+  .site-accordion-summary small { font-size: 12px; }
+  .site-accordion-indicator { flex-basis: 36px; width: 36px; height: 36px; font-size: 23px; }
+  .site-accordion-panel { padding: 0 14px 16px; }
+  .site-accordion-panel > .section.card { padding: 18px 0; }
+  .site-accordion-panel .about-story { padding-top: 14px; }
+  .back-to-top { width: 44px; height: 44px; right: 14px; bottom: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .site-accordion-panel,
+  .site-accordion-indicator,
+  .back-to-top { animation: none; transition: none; }
 }

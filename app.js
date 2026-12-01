@@ -914,7 +914,7 @@ function bindReservation() {
     btn.addEventListener("click", () => {
       const card = btn.closest(".review-card");
       if (!card) return;
-      const expanded = card.classList.toggle("expanded");
+      const expanded = card.classList.toggle("open");
       btn.textContent = expanded ? "Скрий" : "Прочети още";
     });
   });
@@ -948,6 +948,72 @@ function bindReservation() {
   });
 })();
 
+
+
+/* =========================
+   MAIN PAGE ACCORDIONS
+   Keep only one top-level information panel open at a time.
+========================= */
+function initMainAccordions() {
+  const accordions = Array.from(document.querySelectorAll('details[data-main-accordion]'));
+  if (!accordions.length) return;
+
+  accordions.forEach((current) => {
+    current.addEventListener('toggle', () => {
+      if (!current.open) return;
+      accordions.forEach((other) => {
+        if (other !== current && other.open) other.open = false;
+      });
+    });
+  });
+
+  // If a link points to an element inside a closed accordion, open its parent first.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+
+    const hash = link.getAttribute('href');
+    if (!hash || hash === '#') return;
+
+    let target;
+    try {
+      target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch {
+      return;
+    }
+    if (!target) return;
+
+    const parents = [];
+    let node = target;
+    while (node) {
+      if (node.tagName === 'DETAILS') parents.push(node);
+      node = node.parentElement;
+    }
+    parents.reverse().forEach((details) => {
+      details.open = true;
+    });
+  });
+}
+
+/* =========================
+   BACK TO TOP
+========================= */
+function initBackToTop() {
+  const button = document.getElementById('backToTop');
+  if (!button) return;
+
+  const updateVisibility = () => {
+    button.classList.toggle('is-visible', window.scrollY > 420);
+  };
+
+  button.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  updateVisibility();
+}
+
 /* =========================
    RUN ALL (важното!)
 ========================= */
@@ -957,6 +1023,8 @@ function bindReservation() {
     initMenuSearch(); // 🔍 ТЪРСАЧКА
     setYear();
     bindReservation();
+    initMainAccordions();
+    initBackToTop();
   };
 
   if (document.readyState === "loading") {

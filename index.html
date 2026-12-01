@@ -120,8 +120,20 @@
   </div>
 
 </div>
+    </div>
+  </section>
 
-<section class="about-story">
+<details id="about" class="site-accordion site-accordion-shell" data-main-accordion>
+  <summary class="site-accordion-summary">
+    <span class="site-accordion-summary-copy">
+      <span class="site-accordion-eyebrow">ГЛАДНИ O’ЧИ</span>
+      <strong>За ресторанта</strong>
+      <small>Нашата атмосфера, кухня и отношение към гостите</small>
+    </span>
+    <span class="site-accordion-indicator" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="site-accordion-panel">
+    <section class="about-story">
 
   <article class="about-story-card">
     <span class="about-story-icon">🏛️</span>
@@ -181,9 +193,10 @@
     </p>
   </article>
 
-</section>
+    </section>
+  </div>
+</details>
 
-  
 <section id="menu" class="section card">
   <div class="section-head">
     <h2>Меню</h2>
@@ -200,7 +213,17 @@
   <div id="menuContent" class="menu-content"></div>
 </section>
   
-  <section id="orders" class="section card">
+<details id="orders" class="site-accordion site-accordion-shell" data-main-accordion>
+  <summary class="site-accordion-summary">
+    <span class="site-accordion-summary-copy">
+      <span class="site-accordion-eyebrow">ЛЕСНО И УДОБНО</span>
+      <strong>Поръчки и O’чи Drive</strong>
+      <small>Доставка до адрес или бързо вземане от външното гише</small>
+    </span>
+    <span class="site-accordion-indicator" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="site-accordion-panel site-accordion-panel-sections">
+  <section id="orders-content" class="section card">
   <h2>Поръчки за вкъщи</h2>
 
   <div class="orders-cards">
@@ -240,6 +263,7 @@
 </div>
 
   </div>
+  </div>
 </section>
 
   <section id="drive" class="section card">
@@ -250,6 +274,8 @@
       💳 Плащане в брой и с POS терминал
     </p>
   </section>
+  </div>
+</details>
 
   <section id="reservations" class="section card">
     <h2>Резервации</h2>
@@ -296,7 +322,17 @@
 </form>
 </section>
 
-  <section id="gallery" class="section card">
+<details id="gallery" class="site-accordion site-accordion-shell" data-main-accordion>
+  <summary class="site-accordion-summary">
+    <span class="site-accordion-summary-copy">
+      <span class="site-accordion-eyebrow">АТМОСФЕРА</span>
+      <strong>Снимки от ресторанта</strong>
+      <small>Разгледай интериора и атмосферата на „Гладни O’чи“</small>
+    </span>
+    <span class="site-accordion-indicator" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="site-accordion-panel">
+  <section id="gallery-content" class="section card">
     <h2>Снимки</h2>
     
 <p class="muted">Атмосфера и интериор</p>
@@ -321,8 +357,20 @@
 
 <div class="g-dots" id="galleryDots" aria-label="Индикатори"></div>
   </section>
+  </div>
+</details>
 
-  <section id="events" class="section card events-section">
+<details id="events" class="site-accordion site-accordion-shell" data-main-accordion>
+  <summary class="site-accordion-summary">
+    <span class="site-accordion-summary-copy">
+      <span class="site-accordion-eyebrow">ВАШИТЕ СПЕЦИАЛНИ ПОВОДИ</span>
+      <strong>Събития и куверти</strong>
+      <small>Възможности, условия, такси и готови менюта</small>
+    </span>
+    <span class="site-accordion-indicator" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="site-accordion-panel">
+  <section class="section card events-section">
   <div class="events-head">
     <h2>Събития и куверти</h2>
     <p class="muted">Организация с внимание към детайла – от идеята до последния гост.</p>
@@ -505,8 +553,20 @@
     </details>
   </div>
 </section>
+  </div>
+</details>
 
-<section id="testimonials" class="section card">
+<details id="testimonials" class="site-accordion site-accordion-shell" data-main-accordion>
+  <summary class="site-accordion-summary">
+    <span class="site-accordion-summary-copy">
+      <span class="site-accordion-eyebrow">МНЕНИЕТО НА НАШИТЕ ГОСТИ</span>
+      <strong>Отзиви от гости</strong>
+      <small>Виж впечатленията и оценките на посетителите</small>
+    </span>
+    <span class="site-accordion-indicator" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="site-accordion-panel">
+<section class="section card">
   <div class="reviews-head">
   <h2>Отзиви от наши гости</h2>
 
@@ -568,6 +628,8 @@
 
   <div class="reviews-dots" id="reviewsDots" aria-label="Навигация по отзиви"></div>
 </section>
+  </div>
+</details>
 
 <section id="contacts" class="section card">
   <div class="section-head">
@@ -703,6 +765,8 @@
     </a>
   </div>
 </section>
+
+<button id="backToTop" class="back-to-top" type="button" aria-label="Върни се най-горе" title="Нагоре">↑</button>
 
 <footer class="footer">
   <div>© <span id="year"></span> Ресторант Гладни О'чи • Дупница</div>
