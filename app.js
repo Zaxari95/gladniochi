@@ -1,8 +1,4 @@
-/* =========================
-   НОВО МЕНЮ – ГЛАДНИ О'ЧИ
-   Само EUR
-========================= */
-
+/* ГЛАДНИ O’ЧИ — интерактивност на сайта */
 const menuData = {
 
   "Салати": [
@@ -228,808 +224,155 @@ const menuData = {
 
 };
 
+const dishImages = {
+  "МЕДАЛЬОНИ АРТЕ": "dish-medallions-arte.webp",
+  "БАЛКАНСКИ ВКУС": "dish-balkan-vkus.webp",
+  "КРЕХКИ ПИЛЕШКИ ПУКАНКИ": "dish-pileshki-pukanki.webp"
+};
 
-/* =========================
-   HELPERS
-========================= */
-
-function formatPrices(eur) {
-
-  if (eur === null || eur === undefined) {
-    return `<span class="price">Цена: по запитване</span>`;
-  }
-
-  return `<span class="price">${eur.toFixed(2)} €</span>`;
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[char]));
 }
 
-
-function escapeHtml(s) {
-
-  return (s || "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
-
+function formatPrice(value) {
+  return value == null ? "Цена: по запитване" : `${Number(value).toFixed(2)} €`;
 }
 
-
-/* =========================
-   MENU RENDER
-========================= */
-
-function renderMenu(sectionName, contentEl) {
-
-  contentEl.innerHTML = "";
-
-  const items = menuData[sectionName];
-
-  if (!items) return;
-
-  const wrap = document.createElement("div");
-  wrap.className = "menu-acc-wrap";
-
-  const details = document.createElement("details");
-  details.className = "menu-acc";
-  details.open = true;
-
-  const summary = document.createElement("summary");
-  summary.className = "menu-acc-head";
-
-  summary.innerHTML = `
-    <span class="menu-acc-title">
-      ${escapeHtml(sectionName)}
-    </span>
-    <span class="menu-acc-chevron">▾</span>
-  `;
-
-  const body = document.createElement("div");
-  body.className = "menu-acc-body";
-
-  items.forEach((item) => {
-
-    const desc = item.desc
-      ? `<div class="desc">${escapeHtml(item.desc)}</div>`
-      : "";
-
-    body.innerHTML += `
-      <div class="menu-item">
-
-        <div class="row">
-
-          <b class="name">
-            ${escapeHtml(item.name)}
-          </b>
-
-          ${formatPrices(item.price)}
-
-        </div>
-
-        ${desc}
-
-      </div>
-    `;
-
+function initNavigation() {
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('mainNav');
+  if (!toggle || !nav) return;
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    nav.classList.toggle('is-open', !expanded);
+    document.body.classList.toggle('nav-open', !expanded);
   });
-
-  details.appendChild(summary);
-  details.appendChild(body);
-
-  wrap.appendChild(details);
-  contentEl.appendChild(wrap);
+  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('is-open');
+    document.body.classList.remove('nav-open');
+  }));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      toggle.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('is-open');
+      document.body.classList.remove('nav-open');
+    }
+  });
 }
 
-
-/* =========================
-   ACTIVE TAB
-========================= */
-
-function setActiveTab(btn) {
-
-  document
-    .querySelectorAll("#tabs button")
-    .forEach(x => x.classList.remove("active"));
-
-  if (btn) {
-    btn.classList.add("active");
-  }
-
+function setYear() {
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 }
 
+function normalizeText(value) {
+  return String(value ?? '').toLocaleLowerCase('bg').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
 
-/* =========================
-   INIT MENU
-========================= */
-
-function initMenu() {
-
-  const tabs = document.getElementById("tabs");
-  const mobile = document.getElementById("mobileCategory");
-  const content = document.getElementById("menuContent");
-
-  if (!tabs || !mobile || !content) {
-
-    console.error("Missing menu elements:", {
-      tabs,
-      mobile,
-      content
-    });
-
+function renderMenuCategory(category, content, query = '') {
+  const items = menuData[category] || [];
+  const q = normalizeText(query);
+  const filtered = items.filter(item => !q || normalizeText(`${item.name} ${item.desc || ''}`).includes(q));
+  if (!filtered.length) {
+    content.innerHTML = `<div class="menu-empty"><strong>Няма намерени ястия.</strong><span>Опитай с друга дума или избери друга категория.</span></div>`;
     return;
   }
-
-  tabs.innerHTML = "";
-  mobile.innerHTML = "";
-
-  const sections = Object.keys(menuData);
-
-
-  /* =========================
-     DESKTOP TABS
-  ========================= */
-
-  sections.forEach((sectionName, idx) => {
-
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.textContent = sectionName;
-
-    if (idx === 0) {
-      button.classList.add("active");
-    }
-
-    button.addEventListener("click", () => {
-
-      setActiveTab(button);
-
-      renderMenu(
-        sectionName,
-        content
-      );
-
-      mobile.value = sectionName;
-
-    });
-
-    tabs.appendChild(button);
-
-
-    /* =========================
-       MOBILE SELECT
-    ========================= */
-
-    const option = document.createElement("option");
-
-    option.value = sectionName;
-    option.textContent = sectionName;
-
-    mobile.appendChild(option);
-
-  });
-
-
-  /* =========================
-     MOBILE CHANGE
-  ========================= */
-
-  mobile.addEventListener("change", (e) => {
-
-    const sectionName = e.target.value;
-
-    renderMenu(
-      sectionName,
-      content
-    );
-
-    document
-      .querySelectorAll("#tabs button")
-      .forEach(button => {
-
-        button.classList.toggle(
-          "active",
-          button.textContent === sectionName
-        );
-
-      });
-
-  });
-
-
-  /* =========================
-     FIRST CATEGORY
-  ========================= */
-
-  if (sections.length) {
-
-    mobile.value = sections[0];
-
-    renderMenu(
-      sections[0],
-      content
-    );
-
-  }
-
+  content.innerHTML = `<div class="menu-result-heading"><span>${escapeHtml(category)}</span><small>${filtered.length} ${filtered.length === 1 ? 'предложение' : 'предложения'}</small></div><div class="dish-list">${filtered.map((item) => {
+    const image = dishImages[item.name];
+    return `<article class="dish-row ${image ? 'dish-row-photo' : ''}">${image ? `<div class="dish-thumb"><img src="${image}" alt="${escapeHtml(item.name)}" loading="lazy"></div>` : `<div class="dish-mark" aria-hidden="true">O’</div>`}<div class="dish-copy"><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.desc || '')}</p></div><strong class="dish-price">${formatPrice(item.price)}</strong></article>`;
+  }).join('')}</div>`;
 }
 
-
-/* =========================
-   MENU SEARCH
-========================= */
-
-function initMenuSearch() {
-
-  const input = document.getElementById("menuSearch");
-  const content = document.getElementById("menuContent");
-  const tabs = document.getElementById("tabs");
-  const mobile = document.getElementById("mobileCategory");
-
-  if (!input || !content) return;
-
-
-  const normalize = (s) => {
-
-    return (s || "")
-      .toString()
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .trim();
-
+function initMenu() {
+  const tabs = document.getElementById('tabs');
+  const mobile = document.getElementById('mobileCategory');
+  const content = document.getElementById('menuContent');
+  const search = document.getElementById('menuSearch');
+  if (!tabs || !mobile || !content) return;
+  const categories = Object.keys(menuData);
+  let activeCategory = categories[0];
+  tabs.innerHTML = categories.map((name, index) => `<button type="button" class="menu-tab ${index === 0 ? 'active' : ''}" data-category="${escapeHtml(name)}">${escapeHtml(name)}</button>`).join('');
+  mobile.innerHTML = categories.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+  const show = (name) => {
+    activeCategory = name;
+    mobile.value = name;
+    tabs.querySelectorAll('button').forEach(button => button.classList.toggle('active', button.dataset.category === name));
+    renderMenuCategory(name, content, search?.value || '');
   };
-
-
-  const allItems = [];
-
-  Object.entries(menuData).forEach(
-    ([sectionName, items]) => {
-
-      items.forEach((item) => {
-
-        allItems.push({
-          sectionName,
-          item
-        });
-
-      });
-
-    }
-  );
-
-
-  function renderSearchResults(q) {
-
-    const query = normalize(q);
-
-
-    if (!query) {
-
-      const currentSection =
-        mobile?.value ||
-        Object.keys(menuData)[0];
-
-      renderMenu(
-        currentSection,
-        content
-      );
-
-      return;
-    }
-
-
-    const hits = allItems.filter(
-      ({ item }) => {
-
-        const hay = normalize(
-          item.name + " " + (item.desc || "")
-        );
-
-        return hay.includes(query);
-
-      }
-    );
-
-
-    content.innerHTML = "";
-
-
-    if (!hits.length) {
-
-      content.innerHTML = `
-        <div class="menu-item">
-
-          <b class="name">
-            Няма резултати за
-            „${escapeHtml(q)}“.
-          </b>
-
-        </div>
-      `;
-
-      return;
-    }
-
-
-    hits.forEach(
-      ({ sectionName, item }) => {
-
-        const desc = item.desc
-          ? `<div class="desc">${escapeHtml(item.desc)}</div>`
-          : "";
-
-        content.innerHTML += `
-
-          <div class="menu-item">
-
-            <div class="row">
-
-              <b class="name">
-                ${escapeHtml(item.name)}
-              </b>
-
-              ${formatPrices(item.price)}
-
-            </div>
-
-            ${desc}
-
-            <div class="desc">
-              Категория: ${escapeHtml(sectionName)}
-            </div>
-
-          </div>
-
-        `;
-
-      }
-    );
-
-  }
-
-
-  let t = null;
-
-  input.addEventListener("input", (e) => {
-
-    clearTimeout(t);
-
-    t = setTimeout(() => {
-
-      renderSearchResults(
-        e.target.value
-      );
-
-    }, 120);
-
+  tabs.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-category]');
+    if (button) show(button.dataset.category);
   });
-
-
-  const resetSearch = () => {
-
-    if (!input.value) return;
-
-    input.value = "";
-
-    const currentSection =
-      mobile?.value ||
-      Object.keys(menuData)[0];
-
-    renderMenu(
-      currentSection,
-      content
-    );
-
-  };
-
-
-  if (tabs) {
-    tabs.addEventListener(
-      "click",
-      resetSearch
-    );
-  }
-
-  if (mobile) {
-    mobile.addEventListener(
-      "change",
-      resetSearch
-    );
-  }
-
-
-  console.log("✅ Новото меню е заредено");
-
+  mobile.addEventListener('change', () => show(mobile.value));
+  if (search) search.addEventListener('input', () => {
+    const query = search.value;
+    if (query.trim()) {
+      const all = Object.entries(menuData).flatMap(([category, items]) => items.filter(item => normalizeText(`${item.name} ${item.desc || ''}`).includes(normalizeText(query))).map(item => ({...item, category})));
+      if (!all.length) { content.innerHTML = `<div class="menu-empty"><strong>Няма резултати за „${escapeHtml(query)}“.</strong><span>Провери изписването или потърси друга дума.</span></div>`; return; }
+      content.innerHTML = `<div class="menu-result-heading"><span>Резултати от търсенето</span><small>${all.length} ${all.length === 1 ? 'предложение' : 'предложения'}</small></div><div class="dish-list">${all.map(item => { const image=dishImages[item.name]; return `<article class="dish-row ${image?'dish-row-photo':''}">${image?`<div class="dish-thumb"><img src="${image}" alt="${escapeHtml(item.name)}" loading="lazy"></div>`:`<div class="dish-mark">O’</div>`}<div class="dish-copy"><span class="dish-category">${escapeHtml(item.category)}</span><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.desc || '')}</p></div><strong class="dish-price">${formatPrice(item.price)}</strong></article>`; }).join('')}</div>`;
+    } else { show(activeCategory); }
+  });
+  show(activeCategory);
 }
 
-/* =========================
-   YEAR
-========================= */
-function setYear() {
-  const y = document.getElementById("year");
-  if (y) y.textContent = new Date().getFullYear();
-}
-
-/* =========================
-   RESERVATIONS -> VIBER
-========================= */
-function sendReservationToViber(e) {
-  if (e) {
-    e.preventDefault();
-    e.stopPropagation();
-  }
-
-  const get = (id) => (document.getElementById(id)?.value || "").trim();
-
-  const name = get("rName");
-  const phone = get("rPhone");
-  const date = get("rDate");
-  const time = get("rTime");
-  const people = get("rPeople");
-  const occasion = get("rOccasion");
-  const note = get("rNote");
-
+function sendReservationToViber(event) {
+  if (event) event.preventDefault();
+  const get = (id) => (document.getElementById(id)?.value || '').trim();
+  const name = get('rName'), phone = get('rPhone'), date = get('rDate'), time = get('rTime'), people = get('rPeople');
+  const occasion = get('rOccasion'), note = get('rNote');
   if (!name || !phone || !date || !time || !people) {
-    alert("Моля, попълни: Име, Телефон, Дата, Час и Брой хора.");
-    return false;
+    alert('Моля, попълни: Име, Телефон, Дата, Час и Брой хора.');
+    return;
   }
-
-  const msg =
-`РЕЗЕРВАЦИЯ – Ресторант Гладни О'чи
-Име: ${name}
-Телефон: ${phone}
-Дата: ${date}
-Час: ${time}
-Брой хора: ${people}`
-  + (occasion ? `\nПовод: ${occasion}` : "")
-  + (note ? `\nБележка: ${note}` : "")
-  + `\n\nАдрес: гр. Дупница, ул. Никола Малашевски 9`;
-
-  const viberNumber = "+359895213002";
-  const viberUrl = `viber://chat?number=${encodeURIComponent(viberNumber)}&text=${encodeURIComponent(msg)}`;
-
+  const count = Number(people);
+  if (!Number.isInteger(count) || count < 1 || count > 100) { alert('Моля, въведи валиден брой гости.'); return; }
+  const message = `РЕЗЕРВАЦИЯ – Ресторант Гладни O’чи\nИме: ${name}\nТелефон: ${phone}\nДата: ${date}\nЧас: ${time}\nБрой хора: ${people}` + (occasion ? `\nПовод: ${occasion}` : '') + (note ? `\nБележка: ${note}` : '') + `\n\nАдрес: гр. Дупница, ул. Никола Малашевски 9`;
+  const viberUrl = `viber://chat?number=${encodeURIComponent('+359895213002')}&text=${encodeURIComponent(message)}`;
   window.location.href = viberUrl;
-
-  setTimeout(async () => {
+  window.setTimeout(async () => {
     if (!document.hidden) {
-      try {
-        await navigator.clipboard.writeText(msg);
-        alert("Viber не се отвори автоматично. Текстът е копиран ✅\nОтвори Viber и го постави в чата към ресторанта.");
-      } catch {
-        alert("Viber не се отвори автоматично. Копирай текста ръчно:\n\n" + msg);
-      }
+      try { await navigator.clipboard.writeText(message); alert('Viber не се отвори автоматично. Текстът е копиран – отвори Viber и го постави в чата към ресторанта.'); }
+      catch { alert('Viber не се отвори автоматично. Копирай текста ръчно:\n\n' + message); }
     }
   }, 900);
-
-  return false;
 }
 
-function bindReservation() {
-  const form = document.getElementById("reservationForm");
-  const btn = document.getElementById("sendReservationBtn");
-
-  if (form) form.addEventListener("submit", sendReservationToViber);
-  if (btn) btn.addEventListener("click", sendReservationToViber);
+function initReservationForm() {
+  const form = document.getElementById('reservationForm');
+  if (form) form.addEventListener('submit', sendReservationToViber);
 }
 
-/* =========================
-   IG GALLERY (ако го ползваш)
-========================= */
-(function igGallery(){
-  const slider = document.getElementById("igSlider");
-  const dotsWrap = document.getElementById("igDots");
-  if (!slider || !dotsWrap) return;
-
-  const items = Array.from(slider.querySelectorAll(".ig-item"));
-  dotsWrap.innerHTML = "";
-
-  const dots = items.map((_, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "ig-dot" + (i === 0 ? " active" : "");
-    b.setAttribute("aria-label", `Снимка ${i+1}`);
-    b.addEventListener("click", () => {
-      items[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    });
-    dotsWrap.appendChild(b);
-    return b;
-  });
-
-  const setActive = (idx) => dots.forEach((d, i) => d.classList.toggle("active", i === idx));
-
-  const getClosestIndex = () => {
-    const sliderRect = slider.getBoundingClientRect();
-    const center = sliderRect.left + sliderRect.width / 2;
-    let best = 0;
-    let bestDist = Infinity;
-
-    items.forEach((it, i) => {
-      const r = it.getBoundingClientRect();
-      const c = r.left + r.width / 2;
-      const dist = Math.abs(center - c);
-      if (dist < bestDist) { bestDist = dist; best = i; }
-    });
-
-    return best;
-  };
-
-  let t = null;
-  slider.addEventListener("scroll", () => {
-    clearTimeout(t);
-    t = setTimeout(() => setActive(getClosestIndex()), 80);
-  }, { passive: true });
-})();
-
-/* =========================
-   GALLERY swipe + buttons + dots
-========================= */
-(function gallerySwipe(){
-  const track = document.getElementById("galleryTrack");
-  const dotsWrap = document.getElementById("galleryDots");
-  if (!track || !dotsWrap) return;
-
-  const items = Array.from(track.querySelectorAll("img"));
-  if (!items.length) return;
-
-  dotsWrap.innerHTML = items.map((_, i) =>
-    `<span class="g-dot${i===0?' active':''}" data-i="${i}"></span>`
-  ).join("");
-
-  const dots = Array.from(dotsWrap.querySelectorAll(".g-dot"));
-
-  function activeIndex(){
-    const rect = track.getBoundingClientRect();
-    const center = rect.left + rect.width / 2;
-
-    let best = 0;
-    let bestDist = Infinity;
-
-    items.forEach((img, i) => {
-      const r = img.getBoundingClientRect();
-      const imgCenter = r.left + r.width / 2;
-      const d = Math.abs(imgCenter - center);
-      if (d < bestDist) { bestDist = d; best = i; }
-    });
-
-    dots.forEach(d => d.classList.remove("active"));
-    if (dots[best]) dots[best].classList.add("active");
-    return best;
+function initGalleryLightbox() {
+  const images = Array.from(document.querySelectorAll('.gallery-item img'));
+  if (!images.length) return;
+  let lightbox = document.querySelector('.lightbox');
+  if (!lightbox) {
+    lightbox = document.createElement('div'); lightbox.className = 'lightbox'; lightbox.setAttribute('role','dialog'); lightbox.setAttribute('aria-modal','true'); lightbox.setAttribute('aria-label','Преглед на снимка');
+    lightbox.innerHTML = '<button type="button" class="lightbox-close" aria-label="Затвори">×</button><button type="button" class="lightbox-prev" aria-label="Предишна снимка">‹</button><img alt=""><button type="button" class="lightbox-next" aria-label="Следваща снимка">›</button>';
+    document.body.appendChild(lightbox);
   }
-
-  function scrollToIndex(i){
-    const el = items[i];
-    if (!el) return;
-    const left = el.offsetLeft - (track.clientWidth - el.clientWidth) / 2;
-    track.scrollTo({ left, behavior: "smooth" });
-  }
-
-  dotsWrap.addEventListener("click", (e) => {
-    const t = e.target.closest(".g-dot");
-    if (!t) return;
-    scrollToIndex(Number(t.dataset.i));
-  });
-
-  const prevBtn = document.querySelector(".g-prev");
-  const nextBtn = document.querySelector(".g-next");
-
-  function step(dir){
-    const i = activeIndex();
-    const next = Math.max(0, Math.min(items.length - 1, i + dir));
-    scrollToIndex(next);
-  }
-
-  if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
-  if (nextBtn) nextBtn.addEventListener("click", () => step(1));
-
-  let ticking = false;
-  track.addEventListener("scroll", () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      activeIndex();
-      ticking = false;
-    });
-  });
-
-  activeIndex();
-})();
-
-/* =========================
-   REVIEWS carousel
-========================= */
-(function initReviews() {
-  const track = document.getElementById("reviewsTrack");
-  const dotsWrap = document.getElementById("reviewsDots");
-  if (!track || !dotsWrap) return;
-
-  const cards = Array.from(track.querySelectorAll(".review-card"));
-  if (!cards.length) return;
-
-  dotsWrap.innerHTML = "";
-  const dots = cards.map((_, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", `Отзив ${i + 1}`);
-    b.addEventListener("click", () => goTo(i, true));
-    dotsWrap.appendChild(b);
-    return b;
-  });
-
-  const prevBtn = document.querySelector(".reviews-arrow.prev");
-  const nextBtn = document.querySelector(".reviews-arrow.next");
-
-  let index = 0;
-  let timer = null;
-
-  function setActiveDot(i) {
-    dots.forEach((d, k) => d.classList.toggle("active", k === i));
-  }
-
-  function scrollCardTo(i, smooth = true) {
-    const card = cards[i];
-    if (!card) return;
-    const left = card.offsetLeft - track.offsetLeft;
-    track.scrollTo({ left, behavior: smooth ? "smooth" : "auto" });
-  }
-
-  function goTo(i, userAction = false) {
-    index = (i + cards.length) % cards.length;
-    scrollCardTo(index, true);
-    setActiveDot(index);
-    if (userAction) restartAuto();
-  }
-
-  function next() { goTo(index + 1, true); }
-  function prev() { goTo(index - 1, true); }
-
-  if (nextBtn) nextBtn.addEventListener("click", next);
-  if (prevBtn) prevBtn.addEventListener("click", prev);
-
-  let raf = null;
-  track.addEventListener("scroll", () => {
-    if (raf) cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      const center = track.scrollLeft + track.clientWidth / 2;
-
-      let best = 0;
-      let bestDist = Infinity;
-
-      cards.forEach((c, i) => {
-        const cCenter = (c.offsetLeft - track.offsetLeft) + c.clientWidth / 2;
-        const dist = Math.abs(cCenter - center);
-        if (dist < bestDist) { bestDist = dist; best = i; }
-      });
-
-      if (best !== index) {
-        index = best;
-        setActiveDot(index);
-        restartAuto();
-      }
-    });
-  }, { passive: true });
-
-  track.querySelectorAll(".review-more").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const card = btn.closest(".review-card");
-      if (!card) return;
-      const expanded = card.classList.toggle("open");
-      btn.textContent = expanded ? "Скрий" : "Прочети още";
-    });
-  });
-
-  function startAuto() {
-    if (cards.length < 2) return;
-    stopAuto();
-    timer = setInterval(() => goTo(index + 1, false), 4500);
-  }
-  function stopAuto() {
-    if (timer) clearInterval(timer);
-    timer = null;
-  }
-  function restartAuto() { stopAuto(); startAuto(); }
-
-  setActiveDot(0);
-  scrollCardTo(0, false);
-  startAuto();
-})();
-
-/* =========================
-   FIX: не позволявай "smooth scroll" да краде tel/viber
-========================= */
-(function () {
-  const stopSteal = (e) => {
-    e.stopImmediatePropagation();
-  };
-
-  document.querySelectorAll('a[href^="tel:"], a[href^="viber://"]').forEach(a => {
-    a.addEventListener('click', stopSteal, true);
-  });
-})();
-
-
-
-/* =========================
-   MAIN PAGE ACCORDIONS
-   Keep only one top-level information panel open at a time.
-========================= */
-function initMainAccordions() {
-  const accordions = Array.from(document.querySelectorAll('details[data-main-accordion]'));
-  if (!accordions.length) return;
-
-  accordions.forEach((current) => {
-    current.addEventListener('toggle', () => {
-      if (!current.open) return;
-      accordions.forEach((other) => {
-        if (other !== current && other.open) other.open = false;
-      });
-    });
-  });
-
-  // If a link points to an element inside a closed accordion, open its parent first.
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link) return;
-
-    const hash = link.getAttribute('href');
-    if (!hash || hash === '#') return;
-
-    let target;
-    try {
-      target = document.getElementById(decodeURIComponent(hash.slice(1)));
-    } catch {
-      return;
-    }
-    if (!target) return;
-
-    const parents = [];
-    let node = target;
-    while (node) {
-      if (node.tagName === 'DETAILS') parents.push(node);
-      node = node.parentElement;
-    }
-    parents.reverse().forEach((details) => {
-      details.open = true;
-    });
-  });
+  const preview = lightbox.querySelector('img'); let index = 0;
+  const show = (next) => { index = (next + images.length) % images.length; preview.src = images[index].src; preview.alt = images[index].alt; };
+  const close = () => { lightbox.classList.remove('is-open'); document.body.classList.remove('lightbox-open'); };
+  images.forEach((img, i) => img.addEventListener('click', () => { show(i); lightbox.classList.add('is-open'); document.body.classList.add('lightbox-open'); }));
+  lightbox.querySelector('.lightbox-close').addEventListener('click', close);
+  lightbox.querySelector('.lightbox-prev').addEventListener('click', () => show(index - 1));
+  lightbox.querySelector('.lightbox-next').addEventListener('click', () => show(index + 1));
+  lightbox.addEventListener('click', (event) => { if (event.target === lightbox) close(); });
+  document.addEventListener('keydown', (event) => { if (!lightbox.classList.contains('is-open')) return; if (event.key === 'Escape') close(); if (event.key === 'ArrowLeft') show(index - 1); if (event.key === 'ArrowRight') show(index + 1); });
 }
 
-/* =========================
-   BACK TO TOP
-========================= */
 function initBackToTop() {
-  const button = document.getElementById('backToTop');
-  if (!button) return;
-
-  const updateVisibility = () => {
-    button.classList.toggle('is-visible', window.scrollY > 420);
-  };
-
-  button.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  window.addEventListener('scroll', updateVisibility, { passive: true });
-  updateVisibility();
+  const button = document.createElement('button'); button.className = 'back-to-top'; button.type = 'button'; button.setAttribute('aria-label','Към началото'); button.textContent = '↑'; document.body.appendChild(button);
+  const update = () => button.classList.toggle('visible', window.scrollY > 500);
+  window.addEventListener('scroll', update, {passive:true}); update();
+  button.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 }
 
-/* =========================
-   RUN ALL (важното!)
-========================= */
-(function boot() {
-  const run = () => {
-    initMenu();
-    initMenuSearch(); // 🔍 ТЪРСАЧКА
-    setYear();
-    bindReservation();
-    initMainAccordions();
-    initBackToTop();
-  };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", run);
-  } else {
-    run();
-  }
-})();
+document.addEventListener('DOMContentLoaded', () => {
+  initNavigation(); setYear(); initMenu(); initReservationForm(); initGalleryLightbox(); initBackToTop();
+});
