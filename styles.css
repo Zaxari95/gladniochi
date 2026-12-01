@@ -2435,3 +2435,97 @@ select:focus {
     line-height: 1.75;
   }
 }
+
+
+/* PREMIUM RESTAURANT HIGHLIGHTS */
+
+.premium-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  width: 100%;
+  max-width: 650px;
+  margin: 30px auto 0;
+}
+
+.premium-highlight {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 100px;
+  padding: 17px;
+  border: 1px solid rgba(201, 164, 83, .3);
+  border-radius: 19px;
+  background:
+    linear-gradient(145deg, rgba(201,164,83,.10), transparent 70%),
+    #17161b;
+  box-shadow:
+    0 8px 24px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.035);
+  transition: all .3s ease;
+}
+
+.premium-highlight:hover {
+  border-color: rgba(215,183,107,.7);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+}
+
+.premium-highlight .highlight-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(201,164,83,.1);
+  border: 1px solid rgba(201,164,83,.35);
+  color: #d7b76b;
+  font-size: 23px;
+}
+
+.premium-highlight strong {
+  display: block;
+  color: #f4e6c4;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.premium-highlight small {
+  display: block;
+  margin-top: 5px;
+  color: #aaa5ad;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .premium-highlights {
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .premium-highlight {
+    min-height: 105px;
+    padding: 12px 10px;
+    gap: 9px;
+    border-radius: 16px;
+  }
+
+  .premium-highlight .highlight-icon {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+    border-radius: 11px;
+  }
+
+  .premium-highlight strong {
+    font-size: 12px;
+  }
+
+  .premium-highlight small {
+    font-size: 10px;
+  }
+}
