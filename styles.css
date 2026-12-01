@@ -2683,3 +2683,172 @@ select:focus {
     padding: 11px 14px;
   }
 }
+
+
+/* =====================================
+   GLADNI O'CHI - RESPONSIVE FIX
+===================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+main,
+.header,
+.header-inner,
+.hero,
+.hero-inner,
+.section {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.header-inner {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.header-logo img {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.hero {
+  box-sizing: border-box;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.hero-inner {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section {
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.premium-highlights,
+.about-story,
+.orders-cards,
+.contacts-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* =====================================
+   PREMIUM NAVIGATION - SVG ICONS
+===================================== */
+
+.premium-nav {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 9px;
+  padding: 13px 12px;
+  background: #101010;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.premium-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.premium-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 15px;
+  color: #e8dfce;
+  background: linear-gradient(145deg,#22201d,#141313);
+  border: 1px solid rgba(201,169,110,.28);
+  border-radius: 13px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: .25s ease;
+}
+
+.premium-nav a svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  fill: none;
+  stroke: #d7b76b;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.premium-nav a span {
+  color: #e8dfce;
+  font-size: 14px;
+}
+
+.premium-nav a:hover {
+  border-color: #d7b76b;
+  color: #f5dba7;
+  background: #292319;
+}
+
+@media (max-width: 600px) {
+  .premium-nav {
+    justify-content: flex-start;
+    padding: 12px 10px;
+    gap: 8px;
+  }
+
+  .premium-nav a {
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+
+  .premium-nav a svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .section {
+    padding: 35px 14px;
+  }
+
+  .hero {
+    padding: 55px 14px 40px;
+  }
+}
+
+/* FIX ORDER ACTIONS TYPO */
+.order-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
